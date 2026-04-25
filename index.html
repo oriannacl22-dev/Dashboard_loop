@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loop — Panel de Proyecto</title>
+
+  <style>
+    /* =============================================
+       VARIABLES DE MARCA
+       ============================================= */
+    :root {
+      --burgundy:      #4b0022;
+      --burgundy-mid:  #6b0030;
+      --pink-soft:     #f5d6e0;
+      --pink-light:    #fce9f0;
+      --orange:        #e24821;
+      --green-rizo:    #2b4815;
+      --lime:          #b5c922;
+      --cream:         #fdf8f2;
+      --white:         #ffffff;
+      --text-dark:     #1a0a10;
+      --text-mid:      #5a3040;
+      --text-light:    #9b7080;
+      --border:        rgba(75, 0, 34, 0.1);
+      --shadow-sm:     0 2px 8px rgba(75, 0, 34, 0.08);
+      --shadow-md:     0 6px 24px rgba(75, 0, 34, 0.12);
+      --radius:        16px;
+      --radius-sm:     10px;
+      --header-height: 68px;
+      /* San Francisco Pro + fallbacks coherentes con la app */
+      --font-body:     -apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+      --font-display:  -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* =============================================
+       RESET Y BASE
+       ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* =============================================
+       HEADER
+       ============================================= */
+    .header {
+      height: var(--header-height);
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    /* REEMPLAZAR LOGO AQUÍ */
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .header-logo svg { width: 56px; height: auto; flex-shrink: 0; }
+    .header-tagline {
+      font-size: 11px;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      font-family: var(--font-body);
+      font-weight: 400;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pink-light);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--burgundy);
+      font-weight: 500;
+    }
+    .header-chip .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 3px rgba(181,201,34,0.25);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 3px rgba(181,201,34,0.25); }
+      50%      { box-shadow: 0 0 0 6px rgba(181,201,34,0.1); }
+    }
+    .btn-action {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--burgundy); color: var(--white);
+      border-radius: 10px; padding: 9px 16px;
+      font-size: 13px; font-weight: 500;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-action:hover { background: var(--burgundy-mid); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .btn-action svg { width: 14px; height: 14px; }
+
+    /* =============================================
+       ÁREA PRINCIPAL
+       ============================================= */
+    .main-content {
+      flex: 1;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* =============================================
+       HERO
+       ============================================= */
+    .project-hero {
+      background: var(--burgundy);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-hero::before {
+      content: '';
+      position: absolute; right: -30px; top: -40px;
+      width: 340px; height: 340px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1031.7 449.5'%3E%3Cpath fill='rgba(255,255,255,0.05)' d='M949.86,46.04C907.69,14.93,850.75,0,799.07,0c-131.05,0-216.96,80.78-295.46,206.93-63.35,101.81-153.35,241.92-294.74,208.73-100.67-23.63-150.74-127.17-133.83-224.41,5.28-30.39,16.23-59.71,31.53-86.47,28.51-49.85,84.99-85.15,143.5-78.56,91.82,10.34,122.66,100.22,103.56,181.06-5.6,23.71-14.94,45.82-23.65,68.47-7.44,19.37,14.87,36.53,31.71,24.42,80.07-57.59,77.33-172.26,12.31-240.84-7.57-7.98-15.87-15.27-24.77-21.74C314.05,12.04,270.86.67,227.68.98,134.65,1.64,36.32,66.82,9.6,161.97c-29.7,100.88,11.31,204.3,98.56,252.78,159.99,88.9,327.15-3.52,434.59-155.55,68.08-96.33,119.61-242.45,263.08-231.98,127.97,9.34,163.38,144.56,144.6,251.57-14.18,80.78-79.79,156.44-169.81,140.67-103.32-18.1-143.49-140.85-85.89-222.81,2.83-4.03,5.95-7.97,7.59-12.62,1.87-5.29,1.87-13.33-4.35-15.82-2.87-1.15-6.11-.85-9.16-.32-34.11,5.99-58.49,41.53-71.77,71.18-18.9,42.19-14.24,88.58,10.44,126.46,42.19,64.75,133.74,88.92,213.61,78.5,51.33-6.7,103.11-30.64,137.25-72.39,78.09-95.48,72.04-251.47-28.47-325.62Z'/%3E%3C/svg%3E") center/contain no-repeat;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; text-align: left; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px; padding: 4px 12px;
+      font-size: 11px; color: var(--pink-soft);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      font-weight: 500; margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 36px; font-weight: 700;
+      color: var(--white); line-height: 1.1; margin-bottom: 8px;
+    }
+    .hero-title span { color: var(--pink-soft); }
+    .hero-desc {
+      font-size: 14px; color: rgba(255,255,255,0.6);
+      max-width: 440px; line-height: 1.6;
+    }
+    .hero-stats {
+      display: flex; gap: 16px; margin-top: 24px;
+      flex-wrap: wrap; justify-content: flex-start;
+    }
+    .hero-stat {
+      text-align: left;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 14px 20px; min-width: 90px;
+    }
+    .hero-stat .stat-number {
+      font-family: var(--font-display);
+      font-size: 22px; font-weight: 700;
+      color: var(--white); line-height: 1;
+    }
+    .hero-stat .stat-label {
+      font-size: 10px; color: rgba(255,255,255,0.5);
+      margin-top: 5px; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .hero-rizo { position: relative; z-index: 1; flex-shrink: 0; opacity: 0.9; }
+    .hero-rizo svg { width: 90px; height: auto; }
+
+    /* =============================================
+       SECTION HEADER
+       ============================================= */
+    .section-header { display: flex; align-items: center; margin-bottom: 4px; }
+    .section-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--burgundy); }
+    .section-subtitle { font-size: 13px; color: var(--text-light); margin-top: 3px; }
+
+    /* =============================================
+       CARDS GRID
+       ============================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .summary-card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--border); padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(.4,0,.2,1);
+      position: relative; overflow: hidden;
+    }
+    .summary-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(75,0,34,0.2); }
+    .summary-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--card-accent, var(--burgundy));
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .card-icon-wrap {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--card-bg, var(--pink-light));
+      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .card-icon-wrap svg { width: 22px; height: 22px; }
+    .card-title { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .card-desc  { font-size: 12px; color: var(--text-light); line-height: 1.5; margin-bottom: 16px; }
+    .card-files { display: flex; flex-direction: column; gap: 8px; }
+    .file-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; background: var(--cream);
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      transition: all 0.2s; cursor: pointer;
+      font-size: 13px; color: var(--text-mid);
+    }
+    .file-row:hover { background: var(--pink-light); border-color: rgba(75,0,34,0.15); color: var(--burgundy); }
+    .file-row .file-icon  { flex-shrink: 0; width: 18px; height: 18px; }
+    .file-row .file-name  { flex: 1; }
+    .file-row .file-type  {
+      font-size: 9px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 2px 6px; border-radius: 4px;
+      background: var(--card-badge-bg, #f0e8ed);
+      color: var(--card-accent, var(--burgundy));
+    }
+    .file-row .arrow { width: 14px; height: 14px; opacity: 0.4; flex-shrink: 0; }
+    .file-row:hover .arrow { opacity: 0.8; }
+
+    .card-investigacion { --card-accent:#4b0022; --card-bg:#f5eef2; --card-badge-bg:#f0e8ed; }
+    .card-identidad      { --card-accent:#e24821; --card-bg:#fdf0ec; --card-badge-bg:#fbe8e3; }
+    .card-diseno         { --card-accent:#2b4815; --card-bg:#eef3e8; --card-badge-bg:#e5eedf; }
+    .card-app            { --card-accent:#b5c922; --card-bg:#f6f9e3; --card-badge-bg:#eef3d5; }
+
+    .progress-inline { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+    .progress-track  { flex: 1; height: 6px; background: var(--pink-light); border-radius: 10px; overflow: hidden; }
+    .progress-fill   { height: 100%; border-radius: 10px; background: var(--card-accent, var(--burgundy)); transition: width 1.4s cubic-bezier(.4,0,.2,1); }
+    .progress-pct    { font-size: 11px; font-weight: 600; color: var(--text-light); min-width: 30px; text-align: right; }
+
+    /* =============================================
+       IMPACTO SOCIAL
+       ============================================= */
+    .chart-card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--border); padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .chart-card-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+    .chart-card-title { font-size: 15px; font-weight: 600; color: var(--text-dark); }
+    .chart-card-sub   { font-size: 12px; color: var(--text-light); margin-top: 3px; }
+    .chart-card-badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: var(--pink-light); color: var(--burgundy); white-space: nowrap; }
+    .bar-chart { display: flex; flex-direction: column; gap: 14px; }
+    .bar-row   { display: flex; align-items: center; gap: 12px; }
+    .bar-label { font-size: 13px; color: var(--text-mid); min-width: 120px; }
+    .bar-track { flex: 1; height: 10px; background: var(--pink-light); border-radius: 20px; overflow: hidden; }
+    .bar-fill  { height: 100%; border-radius: 20px; background: var(--burgundy); transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+    .bar-fill.orange { background: var(--orange); }
+    .bar-fill.green  { background: var(--green-rizo); }
+    .bar-fill.lime   { background: var(--lime); }
+    .bar-value { font-size: 12px; font-weight: 500; color: var(--text-mid); min-width: 100px; }
+
+    /* =============================================
+       ACTIVITY SECTION
+       ============================================= */
+    .activity-section {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 20px;
+    }
+    .recent-table-wrap {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--border); padding: 24px;
+      box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .table-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; }
+    .table-title    { font-size: 15px; font-weight: 600; color: var(--text-dark); }
+    .table-subtitle { font-size: 12px; color: var(--text-light); margin-top: 3px; }
+    .recent-table { width: 100%; border-collapse: collapse; }
+    .recent-table th {
+      text-align: left; font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-light);
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-weight: 500;
+    }
+    .recent-table td {
+      padding: 12px 0; font-size: 13px; color: var(--text-mid);
+      border-bottom: 1px solid var(--border); vertical-align: middle;
+    }
+    .recent-table tr:last-child td { border-bottom: none; }
+    .recent-table td:first-child { padding-right: 16px; }
+    .activity-tag {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px; border-radius: 20px;
+      font-size: 11px; font-weight: 500; white-space: nowrap;
+    }
+    .tag-investigacion { background:#f0e8ed; color:#4b0022; }
+    .tag-identidad     { background:#fbe8e3; color:#e24821; }
+    .tag-diseno        { background:#e5eedf; color:#2b4815; }
+    .tag-app           { background:#eef3d5; color:#6b7a00; }
+
+    /* =============================================
+       PRÓXIMOS PASOS
+       ============================================= */
+    .next-steps {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--border); padding: 24px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    }
+    .next-steps-title { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 16px; }
+    .step-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--pink-light); color: var(--burgundy);
+      font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .step-num.done { background:#eef8ec; color:#2a7a20; }
+    .step-content { flex: 1; }
+    .step-text { font-size: 13px; color: var(--text-mid); line-height: 1.4; }
+    .step-meta { font-size: 11px; color: var(--text-light); margin-top: 3px; }
+
+    /* =============================================
+       MENSAJES CLAVE
+       ============================================= */
+    .brand-messages {
+      background: var(--burgundy); border-radius: var(--radius);
+      padding: 28px 32px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px; position: relative; overflow: hidden;
+    }
+    .brand-messages::before {
+      content: ''; position: absolute; bottom: -20px; right: -40px;
+      width: 200px; height: 120px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1031.7 449.5'%3E%3Cpath fill='rgba(255,255,255,0.05)' d='M949.86,46.04C907.69,14.93,850.75,0,799.07,0c-131.05,0-216.96,80.78-295.46,206.93-63.35,101.81-153.35,241.92-294.74,208.73-100.67-23.63-150.74-127.17-133.83-224.41,5.28-30.39,16.23-59.71,31.53-86.47,28.51-49.85,84.99-85.15,143.5-78.56,91.82,10.34,122.66,100.22,103.56,181.06-5.6,23.71-14.94,45.82-23.65,68.47-7.44,19.37,14.87,36.53,31.71,24.42,80.07-57.59,77.33-172.26,12.31-240.84-7.57-7.98-15.87-15.27-24.77-21.74C314.05,12.04,270.86.67,227.68.98,134.65,1.64,36.32,66.82,9.6,161.97c-29.7,100.88,11.31,204.3,98.56,252.78,159.99,88.9,327.15-3.52,434.59-155.55,68.08-96.33,119.61-242.45,263.08-231.98,127.97,9.34,163.38,144.56,144.6,251.57-14.18,80.78-79.79,156.44-169.81,140.67-103.32-18.1-143.49-140.85-85.89-222.81,2.83-4.03,5.95-7.97,7.59-12.62,1.87-5.29,1.87-13.33-4.35-15.82-2.87-1.15-6.11-.85-9.16-.32-34.11,5.99-58.49,41.53-71.77,71.18-18.9,42.19-14.24,88.58,10.44,126.46,42.19,64.75,133.74,88.92,213.61,78.5,51.33-6.7,103.11-30.64,137.25-72.39,78.09-95.48,72.04-251.47-28.47-325.62Z'/%3E%3C/svg%3E") center/contain no-repeat;
+      pointer-events: none;
+    }
+    .brand-msg-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); grid-column: 1/-1; margin-bottom: -4px; }
+    .brand-msg-item {
+      font-family: var(--font-display); font-size: 13px;
+      color: rgba(255,255,255,0.8); line-height: 1.5; font-style: italic;
+      padding: 14px 16px; background: rgba(255,255,255,0.07);
+      border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.2s;
+    }
+    .brand-msg-item:hover { background: rgba(255,255,255,0.12); color: white; }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    .dashboard-footer {
+      margin: 0 40px 36px;
+      padding: 16px 24px;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--text-light);
+    }
+
+    /* =============================================
+       ANIMACIONES
+       ============================================= */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(16px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .animate-in { animation: fadeUp 0.5s cubic-bezier(.4,0,.2,1) both; }
+    .delay-1 { animation-delay:.05s; }
+    .delay-2 { animation-delay:.10s; }
+    .delay-3 { animation-delay:.15s; }
+    .delay-4 { animation-delay:.20s; }
+
+    /* =============================================
+       RESPONSIVE
+       ============================================= */
+    @media (max-width:1024px) { .activity-section { grid-template-columns:1fr; } }
+    @media (max-width:768px) {
+      .main-content { padding:20px 16px; }
+      .header { padding:0 20px; }
+      .dashboard-footer { margin:0 16px 24px; }
+      .project-hero { flex-direction:column; padding:24px; }
+      .hero-rizo { display:none; }
+      .brand-messages { padding:20px; }
+    }
+    @media (max-width:480px) {
+      .cards-grid { grid-template-columns:1fr; }
+      .hero-stats { gap:10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       HEADER
+       ============================================= -->
+  <header class="header">
+
+    <!-- LOGO LOOP COMPLETO EN HEADER — esquina superior izquierda -->
+    <div class="header-logo">
+      <svg viewBox="0 0 2027.58 1403.99" xmlns="http://www.w3.org/2000/svg" height="32" style="width:auto;">
+        <path fill="#4b0022" d="M1290.93,549.67c-42.17-31.11-99.11-46.04-150.79-46.04-131.05,0-216.96,80.78-295.46,206.93-63.35,101.81-153.35,241.92-294.74,208.73-100.67-23.63-150.74-127.17-133.83-224.41,5.28-30.39,16.23-59.71,31.53-86.47,28.51-49.85,84.99-85.15,143.5-78.56,91.82,10.34,122.66,100.22,103.56,181.06-5.6,23.71-14.94,45.82-23.65,68.47-7.44,19.37,14.87,36.53,31.71,24.42,80.07-57.59,77.33-172.26,12.31-240.84-7.57-7.98-15.87-15.27-24.77-21.74-35.19-25.55-78.38-36.92-121.56-36.61-93.03.66-191.36,65.84-218.09,160.99-29.7,100.88,11.31,204.3,98.56,252.78,159.99,88.9,327.15-3.52,434.59-155.55,68.08-96.33,119.61-242.45,263.08-231.98,127.97,9.34,163.38,144.56,144.6,251.57-14.18,80.78-79.79,156.44-169.81,140.67-103.32-18.1-143.49-140.85-85.89-222.81,2.83-4.03,5.95-7.97,7.59-12.62,1.87-5.29,1.87-13.33-4.35-15.82-2.87-1.15-6.11-.85-9.16-.32-34.11,5.99-58.49,41.53-71.77,71.18-18.9,42.19-14.24,88.58,10.44,126.46,42.19,64.75,133.74,88.92,213.61,78.5,51.33-6.7,103.11-30.64,137.25-72.39,78.09-95.48,72.04-251.47-28.47-325.62Z"/>
+        <path fill="#4b0022" d="M1491.1,532.62c4.5,1.14,7,5.81,8.95,10.02,98.57,213.5,142.23,484.07,69,711.76-24.05,74.77-85.94,165.89-177,147.09-96.96-20.01-91.11-193.11-84.2-259.77,9.68-93.43,41.82-181.46,81.07-266.15,38.46-82.99,107.3-196.14,163.97-267.3,93.64-117.56,249.7-173.05,380.23-78.41,56.98,41.31,92.99,110.15,94.42,180.52s-31.75,146.51-87.01,190.1c-55.26,43.59-131.3,59.5-199.4,41.73-33.32-8.7-65.8-31.98-84.99-60.57-19.2-28.59-21.92-69.68-.33-96.51,5.76-7.15,14.24-13.48,23.32-12.13,10.45,1.55,16.97,12.78,17.84,23.31.87,10.53-2.25,20.94-3.27,31.46-4.96,51.33,45.18,85.6,91.55,88.42,35.93,2.19,70.63-14.17,95.77-39.25,98.55-98.32,63.46-331.88-93.01-349.93-61.57-7.1-122,30.39-168.06,69.74-68.42,58.45-106.46,138.1-141.1,218.56-61.13,141.99-102.26,300.09-109.33,455.35-1.15,25.17-7.78,98.84,28.61,105.99,47.71,9.37,65.26-45.96,78-80.49,35.86-97.15,45.32-205.47,48.61-308.34,3.48-108.87-4.97-218.02-23.33-325.34-6.05-35.34-13.17-70.49-21.33-105.41-1.23-5.27-2.49-10.82-1-16.02,1.48-5.21,6.76-9.76,12.01-8.42Z"/>
+        <path fill="#4b0022" d="M197.3,607.46c39.16-73.55,67.83-152.51,87.08-233.52,18.23-76.72,33.47-160.97,28.71-240.11-2.15-35.74-9.85-85.65-49.55-96.35C161.24,9.89,109.77,265.85,101.11,324.77c-31.99,217.61,3.01,504.74,227.94,606.46,3.53,1.6,6.69,5.23,5.8,10.94-.93,5.95-5.49,10.62-11.42,9.53-77.39-14.18-151.72-61.07-202.16-125.07C-.64,671.91-29.77,450.35,29.98,264.76,57.21,180.21,99.17,94.2,165.58,33.53,233-28.14,311.16.07,347.15,78.91c64.94,142.27,38.03,329.43-51.11,456-23.25,33.01-51.11,63.21-84.93,85.12-8.26,5.34-18.39-3.95-13.8-12.58Z"/>
+      </svg>
+      <span class="header-tagline">Panel de Proyecto · 2026</span>
+    </div>
+
+    <div class="header-right">
+      <div class="header-chip">
+        <span class="dot"></span>
+        En desarrollo activo
+      </div>
+      <!-- REEMPLAZAR LINK DE EXPORTAR AQUÍ -->
+      <a href="#" class="btn-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar
+      </a>
+    </div>
+
+  </header>
+  <!-- /HEADER -->
+
+  <!-- =============================================
+       ÁREA PRINCIPAL
+       ============================================= -->
+  <main class="main-content">
+
+    <!-- HERO -->
+    <div class="project-hero animate-in">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Fase 1 — UX Research &amp; Branding
+        </div>
+        <!-- REEMPLAZAR TÍTULO HERO AQUÍ -->
+        <h1 class="hero-title">Proyecto <span>Loop</span></h1>
+        <p class="hero-desc">Plataforma educativa de cuidado capilar para la comunidad rizada en Venezuela. Empoderando a través del diagnóstico, rutinas y comunidad.</p>
+
+        <!-- REEMPLAZAR MÉTRICAS AQUÍ -->
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="stat-number">7</div>
+            <div class="stat-label">Meses de trabajo</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Entrevistas</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-number">45%</div>
+            <div class="stat-label">Personas rizadas en VE</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Autenticidad</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- /HERO -->
+
+    <!-- =============================================
+         SUMMARY CARDS
+         ============================================= -->
+    <div class="section-header">
+      <div>
+        <div class="section-title">Archivos del Proyecto</div>
+        <div class="section-subtitle">Haz clic en cada archivo para abrirlo</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- CARD: INVESTIGACIÓN & MODELO DE NEGOCIO -->
+      <div class="summary-card card-investigacion animate-in delay-1">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4b0022" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="card-title">Investigación &amp; Modelo de Negocio</div>
+        <div class="card-desc">Research UX, validación cuantitativa y modelo de negocio del proyecto.</div>
+        <div class="card-files">
+          <a href="Research_deck_loop_OriannaLandaeta.pdf" download="Research_deck_loop_OriannaLandaeta_compressed.pdf" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#4b0022" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="file-name">Research Deck</span>
+            <span class="file-type">PDF</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="Lean_Canvas_loop_OriannaLandaeta.pdf" download="Lean_Canvas_loop_OriannaLandaeta_compressed.pdf" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#4b0022" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <span class="file-name">Lean Canvas</span>
+            <span class="file-type">PDF</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="PITCH_FINAL_compressed.pdf" download="PITCH_FINAL_compressed.pdf" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#4b0022" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span class="file-name">Pitch Deck</span>
+            <span class="file-type">PDF</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- CARD: IDENTIDAD DE MARCA -->
+      <div class="summary-card card-identidad animate-in delay-2">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e24821" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="card-title">Identidad de Marca</div>
+        <div class="card-desc">Sistema visual, tipografía, paleta y vectores de rizos del proyecto.</div>
+        <div class="card-files">
+          <a href="https://drive.google.com/file/d/1ohPbyEP_HjWAqio5fbyzRuIs6wWvbEvs/view?usp=share_link" target="_blank" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#e24821" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+            <span class="file-name">Archivo Maestro .AI</span>
+            <span class="file-type">AI</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="Brand_Press_Kit_loop_OriannaLandaeta_compressed.pdf" download="Brand_Press_Kit_loop_OriannaLandaeta_compressed.pdf" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#e24821" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="file-name">Brand Press Kit</span>
+            <span class="file-type">PDF</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="proceso_creativo_loop_compressed.pdf" download="proceso_creativo_loop_compressed.pdf" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#e24821" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            <span class="file-name">Proceso Creativo</span>
+            <span class="file-type">PDF</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- CARD: DISEÑO WEB -->
+      <div class="summary-card card-diseno animate-in delay-3">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2b4815" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="card-title">Diseño Web</div>
+        <div class="card-desc">Flujos UX, design system y prototipos de alta fidelidad desktop y mobile.</div>
+        <div class="card-files">
+          <a href="Sitemap_Flujos_UX_loop_OriannaLandaeta.pdf" download="Sitemap_Flujos_UX_loop_OriannaLandaeta_compressed.pdf" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#2b4815" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span class="file-name">Sitemap + Flujos UX</span>
+            <span class="file-type">PDF</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="Design_system.pdf" download="Design_system.pdf" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#2b4815" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            <span class="file-name">Design System</span>
+            <span class="file-type">PDF</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="https://www.figma.com/proto/gxEcQSFEdwFfvSQQ8OI1YR/LOOP-FINAL?node-id=63-1965&t=vQznWMVRiRJadNJo-1" target="_blank" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#2b4815" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg>
+            <span class="file-name">Prototipo Hi-Fi Mobile</span>
+            <span class="file-type">FIG</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="https://www.figma.com/proto/gxEcQSFEdwFfvSQQ8OI1YR/LOOP-FINAL?node-id=63-1926&t=vQznWMVRiRJadNJo-1" target="_blank" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#2b4815" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span class="file-name">Prototipo Hi-Fi Desktop</span>
+            <span class="file-type">FIG</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- CARD: APP MVP -->
+      <div class="summary-card card-app animate-in delay-4">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6b7a00" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg>
+        </div>
+        <div class="card-title">App MVP</div>
+        <div class="card-desc">Versión funcional desplegada en Vercel con el flujo principal implementado.</div>
+        <div class="card-files">
+          <a href="https://loop-app-topaz.vercel.app/" target="_blank" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#6b7a00" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span class="file-name">App live en Vercel</span>
+            <span class="file-type">LIVE</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="https://loop-web-iota.vercel.app/" target="_blank" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#6b7a00" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span class="file-name">App Web Versión Live</span>
+            <span class="file-type">LIVE</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="https://github.com/oriannacl22-dev/loop_app.git" target="_blank" class="file-row">
+            <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="#6b7a00" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span class="file-name">Repositorio GitHub</span>
+            <span class="file-type">GIT</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+    <!-- /CARDS GRID -->
+
+    <!-- =============================================
+         IMPACTO SOCIAL
+         ============================================= -->
+    <div class="chart-card animate-in delay-2">
+      <div class="chart-card-header">
+        <div>
+          <!-- REEMPLAZAR TÍTULO AQUÍ -->
+          <div class="chart-card-title">Impacto Social</div>
+          <div class="chart-card-sub">Segmentos prioritarios del ecosistema Loop</div>
+        </div>
+        <div class="chart-card-badge">Venezuela</div>
+      </div>
+      <!-- REEMPLAZAR VALORES AQUÍ -->
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Padres</div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+          <div class="bar-value">Mayor impacto</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Jóvenes</div>
+          <div class="bar-track"><div class="bar-fill orange" style="width:70%"></div></div>
+          <div class="bar-value">Alto impacto</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Comunidad</div>
+          <div class="bar-track"><div class="bar-fill green" style="width:55%"></div></div>
+          <div class="bar-value">En crecimiento</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Marcas locales</div>
+          <div class="bar-track"><div class="bar-fill lime" style="width:35%"></div></div>
+          <div class="bar-value">Aliados</div>
+        </div>
+      </div>
+    </div>
+    <!-- /IMPACTO SOCIAL -->
+
+    <!-- =============================================
+         ARCHIVOS DISPONIBLES + PLAN DE LANZAMIENTO
+         ============================================= -->
+    <div class="activity-section animate-in delay-3">
+
+      <!-- ARCHIVOS DISPONIBLES -->
+      <div class="recent-table-wrap">
+        <div class="table-header">
+          <div>
+            <div class="table-title">Archivos Disponibles</div>
+            <div class="table-subtitle">Todos los entregables del proyecto y dónde encontrarlos</div>
+          </div>
+        </div>
+        <!-- REEMPLAZAR FILAS DE ARCHIVOS AQUÍ -->
+        <table class="recent-table">
+          <thead>
+            <tr>
+              <th>Archivo</th>
+              <th>Sección</th>
+              <th>Formato</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Research Deck</td><td><span class="activity-tag tag-investigacion">Investigación</span></td><td>PDF</td></tr>
+            <tr><td>Lean Canvas</td><td><span class="activity-tag tag-investigacion">Investigación</span></td><td>DOC</td></tr>
+            <tr><td>Pitch Deck</td><td><span class="activity-tag tag-investigacion">Investigación</span></td><td>PDF</td></tr>
+            <tr><td>Archivo Maestro .AI</td><td><span class="activity-tag tag-identidad">Identidad</span></td><td>AI / Drive</td></tr>
+            <tr><td>Brand Press Kit</td><td><span class="activity-tag tag-identidad">Identidad</span></td><td>PDF</td></tr>
+            <tr><td>Proceso Creativo</td><td><span class="activity-tag tag-identidad">Identidad</span></td><td>PDF</td></tr>
+            <tr><td>Sitemap + Flujos UX</td><td><span class="activity-tag tag-diseno">Diseño Web</span></td><td>Figma</td></tr>
+            <tr><td>Design System</td><td><span class="activity-tag tag-diseno">Diseño Web</span></td><td>Figma</td></tr>
+            <tr><td>Prototipo Hi-Fi Mobile</td><td><span class="activity-tag tag-diseno">Diseño Web</span></td><td>Figma</td></tr>
+            <tr><td>Prototipo Hi-Fi Desktop</td><td><span class="activity-tag tag-diseno">Diseño Web</span></td><td>Figma</td></tr>
+            <tr><td>App live en Vercel</td><td><span class="activity-tag tag-app">App MVP</span></td><td>URL</td></tr>
+            <tr><td>Repositorio GitHub</td><td><span class="activity-tag tag-app">App MVP</span></td><td>Git</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- /ARCHIVOS DISPONIBLES -->
+
+      <!-- PLAN DE LANZAMIENTO -->
+      <div class="next-steps">
+        <div class="next-steps-title">Plan de Lanzamiento</div>
+        <!-- REEMPLAZAR PASOS AQUÍ -->
+        <div class="step-item">
+          <div class="step-num done">✓</div>
+          <div class="step-content">
+            <div class="step-text">Completar investigación UX y definir identidad de marca</div>
+            <div class="step-meta">Completado · Q1 2026</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-text">Cerrar primeras alianzas con peluquerías en Caracas y el interior del país</div>
+            <div class="step-meta">Alianzas · En progreso</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-text">Validación del MVP con usuarios reales — primeras 50 personas</div>
+            <div class="step-meta">Validación · Próximo</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-text">Activaciones con la comunidad rizada en redes sociales</div>
+            <div class="step-meta">Comunidad · Pendiente</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-text">Expansión de red de profesionales especializados a nivel nacional</div>
+            <div class="step-meta">Crecimiento · Pendiente</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-text">Buscar inversores ángel y fondos de impacto social en Latinoamérica</div>
+            <div class="step-meta">Inversión · Pendiente</div>
+          </div>
+        </div>
+      </div>
+      <!-- /PLAN DE LANZAMIENTO -->
+
+    </div>
+    <!-- /ACTIVITY SECTION -->
+
+    <!-- =============================================
+         MENSAJES CLAVE DE MARCA
+         ============================================= -->
+    <div class="brand-messages animate-in delay-4">
+      <div class="brand-msg-label">Mensajes Clave de Marca — Loop</div>
+      <!-- REEMPLAZAR MENSAJES AQUÍ -->
+      <div class="brand-msg-item">"Tu cabello no es malo, solo necesita lo correcto."</div>
+      <div class="brand-msg-item">"Cada textura merece cuidado real, no adivinanzas."</div>
+      <div class="brand-msg-item">"Tu rutina debe adaptarse a tu vida, no al revés."</div>
+      <div class="brand-msg-item">"Nadie debería sentirse solo aprendiendo a cuidar su cabello."</div>
+      <div class="brand-msg-item">"La educación capilar cambia vidas."</div>
+      <div class="brand-msg-item">"Cada rizo es único. Su cuidado también."</div>
+    </div>
+    <!-- /BRAND MESSAGES -->
+
+  </main>
+  <!-- /MAIN CONTENT -->
+
+  <!-- FOOTER -->
+  <footer class="dashboard-footer">
+    <!-- LOGO LOOP COMPLETO EN FOOTER — esquina inferior izquierda -->
+    <svg viewBox="0 0 2027.58 1403.99" xmlns="http://www.w3.org/2000/svg" height="22" style="width:auto;">
+      <path fill="#4b0022" d="M1290.93,549.67c-42.17-31.11-99.11-46.04-150.79-46.04-131.05,0-216.96,80.78-295.46,206.93-63.35,101.81-153.35,241.92-294.74,208.73-100.67-23.63-150.74-127.17-133.83-224.41,5.28-30.39,16.23-59.71,31.53-86.47,28.51-49.85,84.99-85.15,143.5-78.56,91.82,10.34,122.66,100.22,103.56,181.06-5.6,23.71-14.94,45.82-23.65,68.47-7.44,19.37,14.87,36.53,31.71,24.42,80.07-57.59,77.33-172.26,12.31-240.84-7.57-7.98-15.87-15.27-24.77-21.74-35.19-25.55-78.38-36.92-121.56-36.61-93.03.66-191.36,65.84-218.09,160.99-29.7,100.88,11.31,204.3,98.56,252.78,159.99,88.9,327.15-3.52,434.59-155.55,68.08-96.33,119.61-242.45,263.08-231.98,127.97,9.34,163.38,144.56,144.6,251.57-14.18,80.78-79.79,156.44-169.81,140.67-103.32-18.1-143.49-140.85-85.89-222.81,2.83-4.03,5.95-7.97,7.59-12.62,1.87-5.29,1.87-13.33-4.35-15.82-2.87-1.15-6.11-.85-9.16-.32-34.11,5.99-58.49,41.53-71.77,71.18-18.9,42.19-14.24,88.58,10.44,126.46,42.19,64.75,133.74,88.92,213.61,78.5,51.33-6.7,103.11-30.64,137.25-72.39,78.09-95.48,72.04-251.47-28.47-325.62Z"/>
+      <path fill="#4b0022" d="M1491.1,532.62c4.5,1.14,7,5.81,8.95,10.02,98.57,213.5,142.23,484.07,69,711.76-24.05,74.77-85.94,165.89-177,147.09-96.96-20.01-91.11-193.11-84.2-259.77,9.68-93.43,41.82-181.46,81.07-266.15,38.46-82.99,107.3-196.14,163.97-267.3,93.64-117.56,249.7-173.05,380.23-78.41,56.98,41.31,92.99,110.15,94.42,180.52s-31.75,146.51-87.01,190.1c-55.26,43.59-131.3,59.5-199.4,41.73-33.32-8.7-65.8-31.98-84.99-60.57-19.2-28.59-21.92-69.68-.33-96.51,5.76-7.15,14.24-13.48,23.32-12.13,10.45,1.55,16.97,12.78,17.84,23.31.87,10.53-2.25,20.94-3.27,31.46-4.96,51.33,45.18,85.6,91.55,88.42,35.93,2.19,70.63-14.17,95.77-39.25,98.55-98.32,63.46-331.88-93.01-349.93-61.57-7.1-122,30.39-168.06,69.74-68.42,58.45-106.46,138.1-141.1,218.56-61.13,141.99-102.26,300.09-109.33,455.35-1.15,25.17-7.78,98.84,28.61,105.99,47.71,9.37,65.26-45.96,78-80.49,35.86-97.15,45.32-205.47,48.61-308.34,3.48-108.87-4.97-218.02-23.33-325.34-6.05-35.34-13.17-70.49-21.33-105.41-1.23-5.27-2.49-10.82-1-16.02,1.48-5.21,6.76-9.76,12.01-8.42Z"/>
+      <path fill="#4b0022" d="M197.3,607.46c39.16-73.55,67.83-152.51,87.08-233.52,18.23-76.72,33.47-160.97,28.71-240.11-2.15-35.74-9.85-85.65-49.55-96.35C161.24,9.89,109.77,265.85,101.11,324.77c-31.99,217.61,3.01,504.74,227.94,606.46,3.53,1.6,6.69,5.23,5.8,10.94-.93,5.95-5.49,10.62-11.42,9.53-77.39-14.18-151.72-61.07-202.16-125.07C-.64,671.91-29.77,450.35,29.98,264.76,57.21,180.21,99.17,94.2,165.58,33.53,233-28.14,311.16.07,347.15,78.91c64.94,142.27,38.03,329.43-51.11,456-23.25,33.01-51.11,63.21-84.93,85.12-8.26,5.34-18.39-3.95-13.8-12.58Z"/>
+    </svg>
+    <!-- REEMPLAZAR TEXTOS DE FOOTER AQUÍ -->
+    <div>Proyecto de grado · Diseño UX · Venezuela 2026</div>
+    <div>Orianna Landaeta · v1.1</div>
+  </footer>
+  <!-- /FOOTER -->
+
+  <!--
+  ================================================================
+  GUÍA DE INTEGRACIÓN DE ARCHIVOS
+  Cómo adjuntar cada tipo de archivo para que funcione en el dashboard
+  ================================================================
+
+  PDFs (Research Deck, Pitch Deck, Brand Press Kit, Proceso Creativo)
+  ──────────────────────────────────────────────────────────────────
+  Opción recomendada — Google Drive:
+  1. Sube el PDF a Google Drive
+  2. Click derecho → "Obtener enlace" → Acceso: Cualquier persona con el enlace
+  3. Copia el ID del archivo de la URL (la parte larga entre /d/ y /view)
+  4. Arma el link así para que abra sin descarga:
+     https://drive.google.com/file/d/TU_ID_AQUI/view?usp=sharing
+  5. Pega ese link en el href del <a> correspondiente en el código.
+  
+  Para visualizar el PDF directamente dentro del dashboard (sin salir):
+  Reemplaza el href por un <iframe> dentro del chart-card:
+    <iframe src="https://drive.google.com/file/d/TU_ID/preview"
+            width="100%" height="500" style="border:none;border-radius:12px"></iframe>
+
+  Figma (Flujos UX, Design System, Prototipos)
+  ──────────────────────────────────────────────────────────────────
+  1. En Figma: botón Share → "Anyone with the link" → "can view"
+  2. Copia el link y pégalo en el href del file-row correspondiente.
+  3. Para prototipo interactivo embed:
+     Usa el link de Share del prototipo + &embed=1 dentro de un <iframe>
+
+  Archivo Maestro .AI (Illustrator)
+  ──────────────────────────────────────────────────────────────────
+  .AI no se puede previsualizar en web directamente.
+  Opciones:
+  A. Desde Illustrator: Archivo → Guardar una copia → formato PDF.
+     Luego sigue los pasos de PDF arriba.
+  B. Comparte la carpeta de Google Drive donde está el .AI.
+     El link de la carpeta va en el href.
+
+  Vercel (App MVP)
+  ──────────────────────────────────────────────────────────────────
+  Pega directamente tu URL de Vercel en el href.
+  Ejemplo: href="https://loop-app.vercel.app"
+
+  GitHub
+  ──────────────────────────────────────────────────────────────────
+  Pega la URL del repositorio en el href.
+  Ejemplo: href="https://github.com/orianna/loop"
+
+  Cómo enviarme archivos en el chat para que los integre
+  ──────────────────────────────────────────────────────────────────
+  ✅ PDF        → adjunta el archivo directamente en el chat
+  ✅ PNG / JPG  → adjunta la imagen
+  ✅ SVG        → copia el código y pégalo en el mensaje
+  ✅ Figma      → comparte el link público (no puedo acceder sin link)
+  ✅ Notion     → comparte el link de la página publicada
+  ❌ .AI        → no puedo leerlo; exporta como PDF o SVG primero
+  ================================================================
+  -->
+
+</body>
+</html>
